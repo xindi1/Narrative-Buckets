@@ -1,0 +1,17 @@
+{
+  "name": "Narrative Buckets",
+  "short_name": "NarrativeBuckets",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#0f172a",
+  "description": "A mobile-first narrative entry PWA with customizable buckets, translation workspace, and voice playback.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f172a'/%3E%3Cpath d='M126 148h260c19 0 34 15 34 34v148c0 19-15 34-34 34H238l-72 58v-58h-40c-19 0-34-15-34-34V182c0-19 15-34 34-34z' fill='%237dd3fc'/%3E%3Cpath d='M164 212h184M164 256h184M164 300h126' stroke='%230f172a' stroke-width='24' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

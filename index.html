@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Narrative Buckets</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Standalone narrative archive</p>
+        <h1>Narrative Buckets</h1>
+      </div>
+      <button id="themeToggle" class="ghost-btn" type="button" aria-label="Toggle theme">Theme</button>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-copy">
+        <h2>Capture clean 1–2 paragraph entries</h2>
+        <p>Store entries inside customizable buckets, translate them into other languages, and read them aloud with browser voice support.</p>
+      </div>
+      <div class="hero-pills">
+        <span class="pill">Buckets</span>
+        <span class="pill">Translation</span>
+        <span class="pill">Voice</span>
+        <span class="pill">Offline-ready</span>
+      </div>
+    </section>
+
+    <nav class="sticky-nav">
+      <button class="nav-pill active" data-view="writeView" type="button">Write</button>
+      <button class="nav-pill" data-view="entriesView" type="button">Entries</button>
+      <button class="nav-pill" data-view="translateView" type="button">Translate + Voice</button>
+      <button class="nav-pill" data-view="settingsView" type="button">Settings</button>
+    </nav>
+
+    <main>
+      <section id="writeView" class="view active">
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-header">
+              <h3>New entry</h3>
+              <button id="clearFormBtn" class="ghost-btn" type="button">Clear</button>
+            </div>
+
+            <form id="entryForm" class="stack">
+              <label>
+                <span>Title</span>
+                <input id="entryTitle" type="text" maxlength="120" placeholder="Morning compression, commute reflection, conflict note..." />
+              </label>
+
+              <label>
+                <span>Bucket</span>
+                <div class="inline-group">
+                  <select id="bucketSelect"></select>
+                  <input id="newBucketInput" type="text" maxlength="40" placeholder="Add bucket" />
+                  <button id="addBucketBtn" type="button">Add</button>
+                </div>
+              </label>
+
+              <label>
+                <span>Date</span>
+                <input id="entryDate" type="date" />
+              </label>
+
+              <label>
+                <span>Entry</span>
+                <textarea id="entryBody" rows="10" placeholder="Write your 1–2 paragraph compression here..."></textarea>
+              </label>
+
+              <div class="helper-row">
+                <div class="helper-card">
+                  <strong id="wordCount">0</strong>
+                  <span>words</span>
+                </div>
+                <div class="helper-card">
+                  <strong id="charCount">0</strong>
+                  <span>characters</span>
+                </div>
+                <div class="helper-card">
+                  <strong id="paragraphCount">0</strong>
+                  <span>paragraphs</span>
+                </div>
+              </div>
+
+              <div class="inline-actions">
+                <button type="submit">Save entry</button>
+                <button id="saveCopyBtn" class="ghost-btn" type="button">Copy text</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h3>Bucket manager</h3>
+            </div>
+            <p class="muted">Buckets let you keep these short narrative entries outside Life Vitals while still maintaining clean structure.</p>
+            <ul id="bucketList" class="bucket-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="entriesView" class="view">
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-header">
+              <h3>Browse entries</h3>
+            </div>
+
+            <div class="stack">
+              <label>
+                <span>Filter by bucket</span>
+                <select id="filterBucket"></select>
+              </label>
+              <label>
+                <span>Search</span>
+                <input id="searchInput" type="search" placeholder="Search titles or entry text" />
+              </label>
+              <label>
+                <span>Sort</span>
+                <select id="sortSelect">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="bucket">Bucket</option>
+                  <option value="title">Title</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="entryStats" class="stats-row"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h3>Import / export</h3>
+            </div>
+            <p class="muted">Back up your library or move it across devices.</p>
+            <div class="inline-actions">
+              <button id="exportJsonBtn" type="button">Export JSON</button>
+              <button id="exportCsvBtn" type="button">Export CSV</button>
+            </div>
+            <label class="file-input">
+              <span>Import JSON</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" />
+            </label>
+          </article>
+        </div>
+
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+
+      <section id="translateView" class="view">
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-header">
+              <h3>Translation workspace</h3>
+            </div>
+            <p class="muted">Choose any saved entry, translate it, then listen to either version aloud.</p>
+
+            <div class="stack">
+              <label>
+                <span>Entry</span>
+                <select id="translateEntrySelect"></select>
+              </label>
+
+              <div class="inline-group">
+                <label class="grow">
+                  <span>From</span>
+                  <select id="sourceLang"></select>
+                </label>
+                <label class="grow">
+                  <span>To</span>
+                  <select id="targetLang"></select>
+                </label>
+              </div>
+
+              <label>
+                <span>Original text</span>
+                <textarea id="originalText" rows="9"></textarea>
+              </label>
+
+              <div class="inline-actions">
+                <button id="translateBtn" type="button">Translate</button>
+                <button id="copyOriginalBtn" class="ghost-btn" type="button">Copy original</button>
+                <button id="speakOriginalBtn" class="ghost-btn" type="button">Read original</button>
+              </div>
+
+              <label>
+                <span>Translated text</span>
+                <textarea id="translatedText" rows="9" placeholder="Translation appears here"></textarea>
+              </label>
+
+              <div class="inline-actions">
+                <button id="copyTranslatedBtn" class="ghost-btn" type="button">Copy translation</button>
+                <button id="saveTranslationBtn" class="ghost-btn" type="button">Save as new entry</button>
+                <button id="speakTranslatedBtn" class="ghost-btn" type="button">Read translation</button>
+                <button id="stopSpeechBtn" class="ghost-btn" type="button">Stop voice</button>
+              </div>
+
+              <div id="translationStatus" class="notice"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h3>Voice + translation notes</h3>
+            </div>
+            <ul class="feature-list">
+              <li>Voice uses the browser’s built-in Speech Synthesis API.</li>
+              <li>Available voices vary by iPhone, Safari, and installed system voices.</li>
+              <li>Translation uses a configurable LibreTranslate-compatible endpoint.</li>
+              <li>You can leave the endpoint blank until you have one you want to use.</li>
+            </ul>
+            <div id="voiceSummary" class="voice-summary muted"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-header">
+              <h3>Translation settings</h3>
+            </div>
+
+            <div class="stack">
+              <label>
+                <span>LibreTranslate-compatible endpoint</span>
+                <input id="translationEndpoint" type="url" placeholder="https://your-endpoint.example/translate" />
+              </label>
+
+              <label>
+                <span>API key (optional)</span>
+                <input id="translationApiKey" type="password" placeholder="Leave blank if your endpoint does not require a key" />
+              </label>
+
+              <button id="saveSettingsBtn" type="button">Save settings</button>
+              <div class="notice subtle">This keeps translation flexible. Public endpoints can be rate-limited, so you can swap in your preferred service later without changing the app.</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h3>About this app</h3>
+            </div>
+            <p class="muted">Narrative Buckets is designed for the exact use case you described: a reliable, standalone home for short encapsulated entries that do not belong inside Life Vitals but still need structure, retrieval, and reuse.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
