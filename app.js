@@ -177,7 +177,8 @@ function applyTheme() {
 }
 
 function seedEntryDate() {
-  els.entryDate.value = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  els.entryDate.value = today.toISOString().slice(0, 10);
 }
 
 function populateLanguageSelects() {
